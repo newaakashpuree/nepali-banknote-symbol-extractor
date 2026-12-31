@@ -71,7 +71,7 @@ models*).
 | File | What it does |
 |---|---|
 | `verifier_cnn.pt` | TinyNet 3-class: Nepali / foreign banknote / non-banknote |
-| `side_lr.pkl` + `backbone_emb.pt` | front/back via YOLOv8n backbone embeddings + logistic regression |
+| `side_lr.json` + `backbone_emb.pt` | front/back via YOLOv8n backbone embeddings + logistic regression |
 | `digit_det.pt` | YOLOv8n, 11 classes: `०१२३४५६७८९` + prefix-letter |
 | `serial_det.pt` | YOLOv8n, 1 class: serial line (fallback path) |
 | `glyph_cnn.pt` | glyph classifier for the crop-OCR fallback |
@@ -178,9 +178,10 @@ All training is scripted in [`scripts/`](scripts/) and runs on CPU:
    `scripts/gen_digit_yolo_data.py` render Devanagari serials (Noto Sans
    Devanagari) with realistic faded gray ink, alpha blending, blur and
    JPEG degradation, composited onto real note photos.
-5. **Train everything** — `train_verifier_fast.py`, `train_side.py`,
-   `train_glyph_clean.py` (all small CNNs/LR) and YOLO for the digit
-   detector and serial-line detector.
+5. **Train everything** — `train_verifier_fast.py`, `train_side_lr.py`
+   (the shipped front/back model; `train_side.py` is the earlier CNN
+   variant), `train_glyph_clean.py` (all small CNNs/LR) and YOLO for
+   the digit detector and serial-line detector.
 6. **Evaluate** — `scripts/build_synthetic_eval.py` +
    `evaluate_synthetic.py` produce the metrics table above from
    held-out synthetic-composite images.
