@@ -1,7 +1,7 @@
 # NBSX model weights
 
 The NBSX pipeline needs the following files in `models/` (relative to the
-repository root). The `.pt` / `.pkl` weights are **distributed outside git**
+repository root). The `.pt` weights are **distributed outside git**
 (bundled in the project release zip) — copy them into `models/` to run the
 pipeline. Verify each file against its SHA-256 checksum.
 
@@ -12,10 +12,12 @@ pipeline. Verify each file against its SHA-256 checksum.
 | `serial_det.pt` | 6465514 | `6f209b86e8d27e85a3f4bf86272358b3f096af6603e77eda3174503e56136766` | Stage 3 — serial-line detector (fallback) |
 | `glyph_cnn.pt` | 1105426 | `4e3d2cb89a34bd88882616fae66381d53ffc126b6c3e317075e252ff6e20463b` | Stage 4 — glyph classifier (fallback OCR) |
 | `verifier_cnn.pt` | 1614027 | `d190d8b2cd74b17cd9cef7af3a4877b808393cf5308329b321205005c1f43671` | Stage 1 — Nepali/foreign/non-banknote verifier |
-| `side_lr.pkl` | 2769 | `dc34858724bfa2aa92e2af3014b175f9a4313f8e4912ad27f66c210063ee4120` | Stage 2 — front/back logistic regression |
 
-The small class-name files (`glyph_classes.json`, `verifier_classes.json`)
-are committed in this directory.
+The small text files (`side_lr.json`, `glyph_classes.json`,
+`verifier_classes.json`) are committed in this directory, so a plain
+clone already contains them. `side_lr.json` holds the front/back
+logistic-regression weights as plain JSON — no scikit-learn install is
+needed at inference time.
 
 ## Verifying
 
@@ -28,7 +30,7 @@ expected = {
     "serial_det.pt": "6f209b86e8d27e85a3f4bf86272358b3f096af6603e77eda3174503e56136766",
     "glyph_cnn.pt": "4e3d2cb89a34bd88882616fae66381d53ffc126b6c3e317075e252ff6e20463b",
     "verifier_cnn.pt": "d190d8b2cd74b17cd9cef7af3a4877b808393cf5308329b321205005c1f43671",
-    "side_lr.pkl": "dc34858724bfa2aa92e2af3014b175f9a4313f8e4912ad27f66c210063ee4120",
+    "side_lr.json": "70981dbce79e6ca3ed4ea15bacfc586679e505ebd1a3a0150967c7cba509b9e4",
 }
 for name, want in expected.items():
     p = os.path.join("models", name)
@@ -44,4 +46,5 @@ EOF
 
 Every weight file can be regenerated locally with the scripts in
 [`scripts/`](../scripts) (CPU only) — see the "How it was built" section of
-the main [README](../README.md).
+the main [README](../README.md). The front/back logistic regression is
+written as plain JSON by `scripts/train_side_lr.py`.

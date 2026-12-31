@@ -11,7 +11,7 @@ confirmation (a front usually has detectable serials).
 """
 from __future__ import annotations
 
-import pickle
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -69,18 +69,25 @@ def get_backbone() -> _Backbone:
 
 
 class SideDetector:
-    """Front/back classifier: LR on rotation-specific embeddings."""
+    """Front/back classifier: LR on rotation-specific embeddings.
+
+    The logistic regression is stored as plain weights
+    (models/side_lr.json), so inference needs no scikit-learn install.
+    """
 
     def __init__(self, lr_path: Path | None = None):
-        lr_path = Path(lr_path or MODEL_DIR / "side_lr.pkl")
-        with open(lr_path, "rb") as f:
-            self.clf = pickle.load(f)
+        lr_path = Path(lr_path or MODEL_DIR / "side_lr.json")
+        with open(lr_path) as f:
+            m = json.load(f)
+        self.coef = np.asarray(m["coef"], np.float64)   # (256,)
+        self.intercept = float(m["intercept"])          # class 1 = front
         self.backbone = get_backbone()
 
     def probs(self, img: Image.Image) -> dict:
         """Aggregate front probability across the 4 rotations."""
         E4 = self.backbone.embed4(img)
-        probs = self.clf.predict_proba(E4)[:, 1]  # P(front) per rotation
+        z = np.clip(E4 @ self.coef + self.intercept, -60.0, 60.0)
+        probs = 1.0 / (1.0 + np.exp(-z))  # P(front) per rotation
         # aggregate: mean + max blend (robust to a bad rotation view)
         agg = 0.5 * float(probs.mean()) + 0.5 * float(probs.max())
         return {"front": agg, "back": 1.0 - agg}
