@@ -1,14 +1,29 @@
-.venv/
-.tools/
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+.venv/
+venv/
 .pytest_cache/
 .ruff_cache/
+
+# project data / artifacts (not for git)
+data/
+runs/
+*.parquet
+*.npz
+*.npy
 artifacts/inventory/*.json
 artifacts/ocr/
 artifacts/api.*.log
 models/checkpoints/*
 !models/checkpoints/.gitkeep
 src/*.egg-info/
-data/annotations/*.txt
-data/annotations/*.json
+
+# local tools
+.tools/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
