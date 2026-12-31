@@ -28,9 +28,9 @@ backbone = torch.nn.Sequential(*list(m.model.model.children())[:10]).eval()
 for p in backbone.parameters():
     p.requires_grad_(False)
 
-WM_WORDS = ["alamy", "dreamstime", "shutterstock", "gettyimages", "istockphoto",
-            "123rf", "depositphotos", "alamy live news", "getty images", "stock photo",
-            "watermark"]
+WM_WORDS = ["alamy", "dreamstime", "shutterstock", "gettyimages",
+             "istockphoto", "stock", "watermark", "123rf", "depositphotos",
+             "getty images", "alamy live news"]
 
 
 def prep(img):
@@ -60,7 +60,10 @@ for f in files:
         img = Image.open(f)
         img.verify()
         img = Image.open(f)
-        if img.width < 100 or img.height < 100 or os.path.getsize(f) < 8000:
+        if img.width < 100 or img.height < 100:
+            continue
+        # skip tiny files (icons/errors)
+        if os.path.getsize(f) < 8000:
             continue
         valid.append(f)
     except Exception:  # noqa: BLE001
@@ -70,6 +73,7 @@ E = embed(valid)
 E = E / (np.linalg.norm(E, axis=1, keepdims=True) + 1e-9)
 SIM = E @ E_ref.T
 maxsim = SIM.max(axis=1)
+print("max-sim-to-Nepali percentiles:", np.percentile(maxsim, [10, 25, 50, 75, 90, 100]).round(3))
 
 kept, dropped_nepali, dropped_wm = 0, 0, 0
 for f, s in zip(valid, maxsim):

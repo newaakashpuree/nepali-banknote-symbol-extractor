@@ -27,11 +27,11 @@ def main(path):
     # --- full result fields ---
     print("\nFull result:")
     print(f"  success        = {result.success}")
-    print(f"  action         = {result.action}")
-    print(f"  is_nepali      = {result.is_nepali}")
-    print(f"  side           = {result.side}")
-    print(f"  symbol         = {result.symbol_english or '-'}")
-    print(f"  elapsed_ms     = {result.elapsed_ms}")
+    print(f"  action        = {result.action}")
+    print(f"  is_nepali     = {result.is_nepali}")
+    print(f"  side          = {result.side}")
+    print(f"  symbol        = {result.symbol_english or '-'}")
+    print(f"  elapsed_ms    = {result.elapsed_ms}")
 
     # --- JSON output for integration into other apps ---
     import json

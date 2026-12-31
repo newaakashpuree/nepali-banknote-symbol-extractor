@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 NEG_DIR = sys.argv[1] if len(sys.argv) > 1 else "/tmp/hfdata/negatives"
-KEEP_DIR = os.path.join(os.path.dirname(NEG_DIR.rstrip("/")), "negatives_clean")
+KEEP_DIR = os.path.join(os.path.dirname(NEG_DIR), "negatives_clean")
 os.makedirs(KEEP_DIR, exist_ok=True)
 
 PROMPT = (

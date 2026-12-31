@@ -28,7 +28,7 @@ PROMPT = (
     "(row-major: top-left=1, top-right=2, bottom-left=3, bottom-right=4). "
     "For EACH cell respond with one line in STRICT JSON: "
     '{"cells": [{"n": 1, "side": "front|back|unclear", "denom": "5|10|20|50|100|500|1000|other|unclear", '
-    '"currency": "nepali|foreign|unclear"}]} '
+    '"currency": "nepali|foreign|unclear"}]}. '
     "front = the side with serial numbers and governor signature / bank name text; "
     "back = the other side (artwork, no serial). For Nepali notes the FRONT has "
     "'नेपाल राष्ट्र बैंक' text and Devanagari serial numbers. Respond with JSON only."
